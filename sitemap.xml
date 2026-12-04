@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://xarena.am/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://xarena.am/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xarena.am/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xarena.am/en/"/>
+  </url>
+  <url>
+    <loc>https://xarena.am/ru/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://xarena.am/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xarena.am/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xarena.am/en/"/>
+  </url>
+  <url>
+    <loc>https://xarena.am/en/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="hy" href="https://xarena.am/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://xarena.am/ru/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xarena.am/en/"/>
+  </url>
+</urlset>
