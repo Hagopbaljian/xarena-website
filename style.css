@@ -395,3 +395,10 @@ html[lang=hy] main.sub h1{font-size:clamp(26px,3.6vw,40px)}
 ::selection{color:#1c1005}
 .banner,.btn:not(.ghost),.lang a.on,.lang a.on:hover,.ticker span{color:#1c1005;text-shadow:none}
 .banner .btn{background:#1c1005;color:#ffc782}
+
+/* no sideways scroll or swipe on phones (iOS ignores overflow-x:hidden on body alone) */
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+html{overscroll-behavior-x:none}
+main,footer,.hero-wrap,.ticker,.events{max-width:100%;overflow-x:hidden;overflow-x:clip}
+.hero-wrap,.ticker{contain:paint}
+@media(max-width:860px){.ticker{transform:none;margin-top:0}}
