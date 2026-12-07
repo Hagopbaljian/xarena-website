@@ -435,3 +435,9 @@ main,footer,.hero-wrap,.ticker,.events{max-width:100%;overflow-x:hidden;overflow
 /* phones: the floating booking button no longer covers the first-screen buttons */
 .sticky{transition:opacity .25s,transform .25s}
 @media(max-width:860px){.js .top:not(.scrolled)~.sticky{opacity:0;pointer-events:none;transform:translateY(20px)}}
+
+/* announcement bar: one slim row on every screen */
+.banner{flex-wrap:nowrap;gap:10px;padding:8px 10px}
+.banner span{white-space:nowrap}
+.banner .btn{flex:none;padding:4px 12px}
+@media(max-width:400px){.banner{font-size:12px;gap:8px}.banner .btn{font-size:12px;padding:3px 10px}}
