@@ -409,3 +409,29 @@ main,footer,.hero-wrap,.ticker,.events{max-width:100%;overflow-x:hidden;overflow
 .floor .pcs .pc::before{top:16%;left:14%;right:14%;height:50%;border-radius:8px}
 .floor .ps{margin-top:14px}
 @media(max-width:480px){.pcs{gap:10px}.floor .pcs .pc{font-size:13px}}
+
+/* photo tiles grow with their text instead of clipping it; last tile fills the row */
+.gallery{grid-template-rows:none;grid-auto-rows:minmax(230px,auto)}
+.gallery .ph{position:static;height:100%;padding:18px 12px;text-align:center;line-height:1.4}
+.gallery figure>img{position:absolute;inset:0}
+@media(max-width:860px){
+  .gallery{grid-template-rows:none;grid-auto-rows:minmax(180px,auto)}
+  .gallery figure:last-child{grid-column:1/-1}
+}
+@media(max-width:480px){
+  .gallery{grid-template-rows:none;grid-auto-rows:minmax(160px,auto)}
+  .gallery .ph{padding:14px 8px;font-size:13px}
+  .gallery .ph img{width:42px;height:42px}
+  .gallery .ph small{font-size:9px;letter-spacing:1px}
+}
+
+/* Armenian PS5 price table was cut off on small laptops and tablets held sideways */
+@media(min-width:861px) and (max-width:1000px){
+  .pricebox{padding-left:16px;padding-right:16px}
+  td.p{font-size:18px}td.m{font-size:12px;padding-left:8px;white-space:normal}
+  .pricebox td{overflow-wrap:anywhere}
+}
+
+/* phones: the floating booking button no longer covers the first-screen buttons */
+.sticky{transition:opacity .25s,transform .25s}
+@media(max-width:860px){.js .top:not(.scrolled)~.sticky{opacity:0;pointer-events:none;transform:translateY(20px)}}
