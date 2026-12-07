@@ -402,3 +402,10 @@ html{overscroll-behavior-x:none}
 main,footer,.hero-wrap,.ticker,.events{max-width:100%;overflow-x:hidden;overflow-x:clip}
 .hero-wrap,.ticker{contain:paint}
 @media(max-width:860px){.ticker{transform:none;margin-top:0}}
+
+/* two showcase tiles: the cards on offer, not a floor plan */
+.pcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.floor .pcs .pc{aspect-ratio:.92;font-size:16px;letter-spacing:1px}
+.floor .pcs .pc::before{top:16%;left:14%;right:14%;height:50%;border-radius:8px}
+.floor .ps{margin-top:14px}
+@media(max-width:480px){.pcs{gap:10px}.floor .pcs .pc{font-size:13px}}
