@@ -441,3 +441,7 @@ main,footer,.hero-wrap,.ticker,.events{max-width:100%;overflow-x:hidden;overflow
 .banner span{white-space:nowrap}
 .banner .btn{flex:none;padding:4px 12px}
 @media(max-width:400px){.banner{font-size:12px;gap:8px}.banner .btn{font-size:12px;padding:3px 10px}}
+
+/* dormant menu link (see MENU_LINK in build.py) */
+.mpill{display:none;font-weight:800;font-size:13px;color:#fff;background:var(--pink);border-radius:8px;padding:6px 12px;box-shadow:0 0 14px var(--glow)}
+@media(max-width:860px){.mpill{display:inline-flex;align-items:center;color:#fff}}
