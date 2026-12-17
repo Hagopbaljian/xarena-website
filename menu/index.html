@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Menu · XArena Game Zone</title>
+<link rel="canonical" href="https://xarena.am/menu/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Armenian:wght@400;600;700;800&family=Orbitron:wght@700;900&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=525d738c">
+<link rel="icon" href="/img/favicon-32.png?v=468588c3">
+<style>
+.demo-bar{background:#2a1806;border-bottom:1px solid rgba(255,169,77,.4);color:var(--pinkhi);text-align:center;font-weight:700;font-size:13px;padding:7px 12px;letter-spacing:.3px}
+.mwrap{max-width:1100px;margin:0 auto;padding:34px 20px 120px}
+.mhead h1{font-family:var(--u);font-size:clamp(28px,5vw,46px);line-height:1.15;letter-spacing:-.5px}
+.mhead p{color:var(--mut);margin-top:8px}
+.crumbs2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-size:14px}
+.crumbs2 button{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:700 14px var(--f);cursor:pointer;transition:all .2s}
+.crumbs2 button:hover{border-color:rgba(255,169,77,.5);box-shadow:0 0 14px var(--glow)}
+.crumbs2 span{color:var(--mut)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:26px}
+.cat{position:relative;overflow:hidden;text-align:left;cursor:pointer;color:var(--txt);background:linear-gradient(160deg,var(--panel2),var(--panel));
+border:1px solid var(--line);border-radius:18px;padding:26px 22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .25s,border-color .25s,box-shadow .25s;font-family:var(--f)}
+.cat:hover{transform:translateY(-4px);border-color:rgba(255,169,77,.55);box-shadow:0 18px 40px -16px var(--glow)}
+.cat .ci{font-size:40px;filter:drop-shadow(0 0 14px rgba(255,169,77,.35))}
+.cat .ci{display:inline-block;will-change:transform;animation:ciSoft 9s ease-in-out infinite;animation-delay:calc(var(--i,0)*1.5s)}
+@keyframes ciSoft{0%,14%,100%{transform:none}7%{transform:translateY(-4px) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.cat .ci{animation:none!important}}
+.cat b{font-family:var(--u);font-size:18px;line-height:1.2;margin-top:18px;display:block}
+.cat small{color:var(--mut);font-weight:600;font-size:13px}
+.cat::after{content:"→";position:absolute;right:20px;top:22px;color:var(--pink);font-weight:800;opacity:.0;transition:all .25s;transform:translateX(-6px)}
+.cat:hover::after{opacity:1;transform:none}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin-top:26px}
+.card{cursor:pointer;text-align:left;color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+transition:transform .25s,border-color .25s,box-shadow .25s;font-family:var(--f);padding:0}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,169,77,.55);box-shadow:0 18px 40px -16px var(--glow)}
+.pic{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 30% 20%,rgba(255,169,77,.28),transparent 60%),linear-gradient(160deg,var(--panel2),var(--bg2));display:grid;place-items:center;overflow:hidden}
+.pic img.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .em{font-size:64px;filter:drop-shadow(0 0 18px rgba(255,169,77,.4))}
+.pic .tag{position:absolute;left:10px;bottom:10px;font:700 10px var(--f);letter-spacing:1px;text-transform:uppercase;color:var(--pinkhi);background:rgba(12,8,5,.7);border:1px solid rgba(255,169,77,.3);padding:3px 8px;border-radius:20px}
+.card .info{padding:14px 16px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.card h3{font-size:16px;line-height:1.3;font-weight:700}
+.price{font-family:var(--f);font-weight:800;font-size:16px;color:var(--pink);white-space:nowrap;text-shadow:0 0 12px var(--glow)}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(6,4,2,.78);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid rgba(255,169,77,.35);border-radius:22px;box-shadow:0 30px 80px -20px #000,0 0 40px -10px var(--glow);animation:pop .25s}
+@keyframes pop{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.sheet .pic{aspect-ratio:16/10;border-radius:22px 22px 0 0}
+.sheet .pic .em{font-size:96px}
+.sheet .body{padding:22px 24px 26px}
+.sheet h2{font-family:var(--u);font-size:22px;line-height:1.25}
+.sheet .price{display:inline-block;margin-top:10px;font-size:20px}
+.sheet p{color:var(--mut);margin-top:14px;font-size:16px}
+.x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(12,8,5,.75);color:#fff;font-size:20px;cursor:pointer}
+.x:hover{border-color:var(--pink);box-shadow:0 0 14px var(--glow)}
+.mnav-pill{display:none}
+@media(max-width:860px){
+ .mwrap{padding:22px 16px 110px}
+ .cats{grid-template-columns:1fr 1fr;gap:12px}.cat{min-height:132px;padding:18px 16px}.cat b{font-size:15px}
+ .items{grid-template-columns:1fr 1fr;gap:12px}.card h3{font-size:14px}.card .info{flex-direction:column;gap:6px;padding:12px}
+ .pic .em{font-size:48px}
+ .mnav-pill{display:inline-flex;align-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--pink);border-radius:8px;padding:6px 12px;box-shadow:0 0 14px var(--glow)}
+}
+.pic.ok .tag,.pic.ok .em{display:none}
+.srch{padding-top:18px;padding-bottom:0}
+.sbox{position:relative;max-width:640px}
+.sbox input{width:100%;font:600 16px var(--f);color:var(--txt);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 44px 14px 44px;outline:none}
+.sbox input:focus{border-color:rgba(255,169,77,.7);box-shadow:0 0 0 3px rgba(255,169,77,.15)}
+.sbox input::-webkit-search-cancel-button{display:none}
+.sico{position:absolute;left:15px;top:50%;transform:translateY(-52%);font-size:22px;color:rgba(255,169,77,.9);pointer-events:none}
+#qx{display:none;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--txt);cursor:pointer}
+.sbox.has #qx{display:block}
+.rcount{color:var(--mut,#b9a99a);margin:18px 0 -8px;font-size:14px}
+.card .cpath{display:block;font-size:12px;color:#b9a99a;margin-top:3px;font-weight:500}
+.pic.ok{background:#fff}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.card .pic{flex:none;width:100%}
+.card .info{flex:1}
+.pic img.real{object-fit:contain}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" id="homelink" aria-label="XArena Game Zone"><img src="/img/logo.webp?v=000d4fb1" alt="XArena Game Zone" width="1000" height="397"></a>
+  <nav aria-label="Main"><a href="#" data-n="prices">Prices</a><a href="#" data-n="events">Events</a><a href="#" data-n="faq">FAQ</a><a href="#" data-n="loc">Location</a><a href="#/" class="on" data-n="menu" style="opacity:1;color:#fff">Menu</a></nav>
+  <span class="mnav-pill" id="pill">Menu</span>
+  <div class="lang" id="lang"><a href="#" data-l="hy">Հայ</a><a href="#" data-l="ru">Рус</a><a href="#" data-l="en" class="on">Eng</a></div>
+</header>
+<div class="mwrap srch"><div class="sbox"><span class="sico">⌕</span><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Search"><button id="qx" type="button" aria-label="Clear">✕</button></div></div>
+<main class="mwrap" id="app"></main>
+<div class="modal" id="modal" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
+<script>
+const UI={en:{menu:"Menu",lead:"Choose a category",back:"Back",all:"Menu",items:"items",demo:"DEMO PREVIEW · Kitchen = real dishes · drinks, snacks, hookah are samples · not live",photo:"photo soon",ph:"Search the menu…",none:"Nothing found",res:"results",nav:["Prices","Events","FAQ","Location"]},
+ru:{menu:"Меню",lead:"Выберите категорию",back:"Назад",all:"Меню",items:"поз.",demo:"ДЕМО · Кухня — реальные блюда · напитки, снеки, кальян — примеры · не опубликовано",photo:"фото скоро",ph:"Поиск по меню…",none:"Ничего не найдено",res:"найдено",nav:["Цены","События","Вопросы","Адрес"]},
+hy:{menu:"Մենյու",lead:"Ընտրեք բաժինը",back:"Հետ",all:"Մենյու",items:"դիրք",demo:"ԴԵՄՈ · Խոհանոց՝ իրական ուտեստներ · ըմպելիք, խորտիկ, նարգիլե՝ օրինակներ · դեռ ակտիվ չէ",photo:"լուսանկարը շուտով",ph:"Որոնել մենյուում…",none:"Ոչինչ չգտնվեց",res:"արդյունք",nav:["Գներ","Միջոցառումներ","Հարցեր","Հասցե"]}};
+// id, emoji, names [en,ru,hy], children (kitchen) or items
+const CATS=[
+{id:"kitchen",e:"🍔",n:["Kitchen","Кухня","Խոհանոց"],subs:[
+ {id:"sandwiches",e:"🥪",n:["Sandwiches","Сэндвичи","Սենդվիչներ"]},
+ {id:"burgers",e:"🍔",n:["Burgers","Бургеры","Բուրգերներ"]},
+ {id:"plates",e:"🍽️",n:["Plates","Тарелки","Ափսեներ"]},
+ {id:"appetizers",e:"🍟",n:["Appetizers","Закуски","Նախուտեստներ"]},
+ {id:"salads",e:"🥗",n:["Salads","Салаты","Աղցաններ"]},
+ {id:"sauces",e:"🥫",n:["Sauces","Соусы","Սոուսներ"]}]},
+{id:"hot-drinks",e:"☕",n:["Hot drinks","Горячие напитки","Տաք ըմպելիքներ"]},
+{id:"cold-drinks",e:"🥤",n:["Cold drinks","Холодные напитки","Սառը ըմպելիքներ"]},
+{id:"snacks",e:"🍿",n:["Snacks","Снеки","Խորտիկներ"]},
+{id:"hookah",e:"💨",n:["Hookah","Кальян","Նարգիլե"]}];
+// [id, cat/sub, emoji, price, names, descriptions]
+const D=[
+["classic-hot-dog","sandwiches","🥪",850,["Classic Hot Dog","Классический хот-дог","Դասական հոթ դոգ"],["1 sausage, tomato, pickle, ketchup, mayonnaise, mustard.","1 сосиска, томаты, маринованные огурцы, кетчуп, майонез, горчица.","1 երշիկ, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["cheese-sandwich","sandwiches","🥪",950,["Cheese Sandwich","Сэндвич с сыром","Պանրով սենդվիչ"],["Cheese sandwich toast","Тост с сыром","Պանրով տոստ"]],
+["double-hot-dog","sandwiches","🥪",950,["Double Hot Dog","Двойной хот-дог","Կրկնակի հոթ դոգ"],["2 sausages, tomatoes, pickles, ketchup, mayonnaise, mustard.","2 сосиски, томаты, маринованные огурцы, кетчуп, майонез, горчица.","2 երշիկ, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["classic-hot-dog-with-chips","sandwiches","🥪",950,["Classic Hot Dog with Chips","Классический хот-дог с чипсами","Դասական հոթ դոգ չիպսով"],["1 sausage, chips, tomato, pickle, ketchup, mayonnaise, mustard.","1 сосиска, чипсы, томаты, маринованные огурцы, кетчуп, майонез, горчица.","1 երշիկ, չիպս, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["pork-fillet-sandwich","sandwiches","🥪",1000,["Pork Fillet Sandwich","Сэндвич со свиным филе","Սենդվիչ խոզի ֆիլեով"],["Ham, lettuce, tomato, ketchup, mayonnaise.","Ветчина, салат латук, томаты, кетчуп, майонез.","Խոզապուխտ, սալաթի տերև, լոլիկ, կետչուպ, մայոնեզ։"]],
+["fries-sandwich","sandwiches","🥪",1050,["Fries Sandwich","Сэндвич с картофелем фри","Սենդվիչ կարտոֆիլ ֆրիով"],["French fries, coleslaw, ketchup, mayonnaise.","Картофель фри, коул слоу, кетчуп, майонез.","Կարտոֆիլ ֆրի, կոլսլոու, կետչուպ, մայոնեզ։"]],
+["krdiye","sandwiches","🥪",1050,["Krdiye","Крдие","Կրդիե"],["Cheese sandwich toast, tomato, pepper, spicy.","Тост с сыром, томаты, перец, острый.","Պանրով տոստ, լոլիկ, պղպեղ, կծու։"]],
+["hummus","sandwiches","🥪",1050,["Hummus","Хумус","Հումուս"],["Hummus, pickles, tomatoes.","Хумус, маринованные огурцы, томаты.","Հումուս, թթու վարունգ, լոլիկ։"]],
+["hot-dog-with-chips","sandwiches","🥪",1050,["Hot Dog with Chips","Хот-дог с чипсами","Հոթ դոգ չիպսով"],["1 sausage, chips, tomatoes, pickles, ketchup, mayonnaise, mustard.","1 сосиска, чипсы, томаты, маринованные огурцы, кетчуп, майонез, горчица.","1 երշիկ, չիպս, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["classic-hot-dog-with-cheese","sandwiches","🥪",1100,["Classic Hot Dog with Cheese","Классический хот-дог с сыром","Դասական հոթ դոգ պանրով"],["1 sausage, cheese, tomato, pickle, ketchup, mayonnaise, mustard.","1 сосиска, сыр, томаты, маринованные огурцы, кетчуп, майонез, горчица.","1 երշիկ, պանիր, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["croque-monsieur","sandwiches","🥪",1150,["Croque Monsieur","Крок-мсье","Կրոկ մսյե"],["Ham, melted cheese, ketchup, mayonnaise.","Ветчина, расплавленный сыр, кетчуп, майонез.","Խոզապուխտ, հալած պանիր, կետչուպ, մայոնեզ։"]],
+["salami-with-cheese","sandwiches","🥪",1150,["Salami with Cheese","Салями с сыром","Սալյամի պանրով"],["Sausage, cheese, ketchup, mayonnaise.","Сосиска, сыр, кетчуп, майонез.","Երշիկ, պանիր, կետչուպ, մայոնեզ։"]],
+["mega-hot-dog","sandwiches","🥪",1150,["Mega Hot Dog","Мега хот-дог","Մեգա հոթ դոգ"],["2 sausages, fries, tomatoes, pickles, ketchup, mayonnaise, mustard.","2 сосиски, картофель фри, томаты, маринованные огурцы, кетчуп, майонез, горчица.","2 երշիկ, կարտոֆիլ ֆրի, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["double-hot-dog-with-cheese","sandwiches","🥪",1200,["Double Hot Dog with Cheese","Двойной хот-дог с сыром","Կրկնակի հոթ դոգ պանրով"],["2 sausages, cheese, tomatoes, pickles, ketchup, mayonnaise, mustard.","2 сосиски, сыр, томаты, маринованные огурцы, кетчуп, майонез, горчица.","2 երշիկ, պանիր, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["fries-sandwich-with-cheese","sandwiches","🥪",1300,["Fries Sandwich with Cheese","Сэндвич с картофелем фри и сыром","Սենդվիչ կարտոֆիլ ֆրիով և պանրով"],["Fries, cheese, coleslaw, ketchup, mayonnaise.","Картофель фри, сыр, коул слоу, кетчуп, майонез.","Կարտոֆիլ ֆրի, պանիր, կոլսլոու, կետչուպ, մայոնեզ։"]],
+["ham-cheese-burger","sandwiches","🥪",1300,["Ham & Cheese Burger","Бургер с ветчиной и сыром","Բուրգեր խոզապուխտով և պանրով"],["Ham, cheese, coleslaw, tomato, ketchup, mayonnaise.","Ветчина, сыр, коул слоу, томаты, кетчуп, майонез.","Խոզապուխտ, պանիր, կոլսլոու, լոլիկ, կետչուպ, մայոնեզ։"]],
+["falafel","sandwiches","🥪",1400,["Falafel","Фалафель","Ֆալաֆել"],["Falafel, pickles, tomatoes, tahini sauce.","Фалафель, маринованные огурцы, томаты, соус тахини.","Ֆալաֆել, թթու վարունգ, լոլիկ, թահինի սոուս։"]],
+["club-sandwich","sandwiches","🥪",1500,["Club Sandwich","Клаб-сэндвич","Քլաբ սենդվիչ"],["Ham, cheese, salami, lettuce, ketchup, mayonnaise.","Ветчина, сыр, салями, салат латук, кетчуп, майонез.","Խոզապուխտ, պանիր, սալյամի, սալաթի տերև, կետչուպ, մայոնեզ։"]],
+["tongue","sandwiches","🥪",1500,["Tongue","Язык","Լեզու"],["Tongues, tomatoes, pickles.","Язык, томаты, маринованные огурцы.","Լեզու, լոլիկ, թթու վարունգ։"]],
+["pit-dog-pork","sandwiches","🥪",1500,["Pit Dog (pork)","Пит дог (свинина)","Պիտ դոգ (խոզի)"],["Sausages, tomatoes, pickles, special sauce, mustard.","Сосиска, томаты, маринованные огурцы, фирменный соус, горчица.","Երշիկ, լոլիկ, թթու վարունգ, հատուկ սոուս, մանանեխ։"]],
+["sujukh","sandwiches","🥪",1550,["Sujukh","Суджух","Սուջուխ"],["Beef, tomatoes, pickles.","Говядина, томаты, маринованные огурцы.","Տավարի միս, լոլիկ, թթու վարունգ։"]],
+["chicken-shawarma","sandwiches","🥪",1700,["Chicken Shawarma","Шаурма с курицей","Շաուրմա հավով"],["Chicken, french fries, pickles, tomatoes, ketchup, mayonnaise.","Курица, картофель фри, маринованные огурцы, томаты, кетчуп, майонез.","Հավ, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, կետչուպ, մայոնեզ։"]],
+["pork-shawarma","sandwiches","🥪",1700,["Pork Shawarma","Шаурма со свининой","Շաուրմա խոզի մսով"],["Pork, french fries, onion, tomato, parsley, ketchup, mayonnaise.","Свинина, картофель фри, лук, томаты, петрушка, кетчуп, майонез.","Խոզի միս, կարտոֆիլ ֆրի, սոխ, լոլիկ, մաղադանոս, կետչուպ, մայոնեզ։"]],
+["eastern-shawarma-with-garlic","sandwiches","🥪",1700,["Eastern Shawarma with Garlic","Восточная шаурма с чесноком","Արևելյան շաուրմա սխտորով"],["Chicken, french fries, pickles, tomatoes, garlic, paprika.","Курица, картофель фри, маринованные огурцы, томаты, чеснок, паприка.","Հավ, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, սխտոր, պապրիկա։"]],
+["philadelphia","sandwiches","🥪",1800,["Philadelphia","Филадельфия","Ֆիլադելֆիա"],["Beef fillet, fried onion, pepper, mayonnaise.","Говяжье филе, жареный лук, перец, майонез.","Տավարի ֆիլե, տապակած սոխ, պղպեղ, մայոնեզ։"]],
+["greek-shawarma-chicken","sandwiches","🥪",1800,["Greek Shawarma Chicken","Греческая шаурма с курицей","Հունական շաուրմա հավով"],["Chicken, french fries, tomato, lettuce, mayonnaise, mustard.","Курица, картофель фри, томаты, салат латук, майонез, горчица.","Հավ, կարտոֆիլ ֆրի, լոլիկ, սալաթի տերև, մայոնեզ, մանանեխ։"]],
+["beef-shawarma","sandwiches","🥪",1900,["Beef Shawarma","Шаурма с говядиной","Շաուրմա տավարի մսով"],["Beef, potato fries, onions, tomatoes, parsley, mayonnaise.","Говядина, картофель фри, лук, томаты, петрушка, майонез.","Տավարի միս, կարտոֆիլ ֆրի, սոխ, լոլիկ, մաղադանոս, մայոնեզ։"]],
+["beef-shawarma-with-tahini","sandwiches","🥪",1900,["Beef Shawarma with Tahini","Шаурма с говядиной и тахини","Շաուրմա տավարի մսով և թահինով"],["Beef, onions, tomatoes, parsley, tahini sauce.","Говядина, лук, томаты, петрушка, соус тахини.","Տավարի միս, սոխ, լոլիկ, մաղադանոս, թահինի սոուս։"]],
+["chicken-shawarma-with-cheese","sandwiches","🥪",1950,["Chicken Shawarma with Cheese","Шаурма с курицей и сыром","Շաուրմա հավով և պանրով"],["Chicken, cheese, french fries, pickles, tomatoes, ketchup, mayonnaise.","Курица, сыр, картофель фри, маринованные огурцы, томаты, кетчуп, майонез.","Հավ, պանիր, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, կետչուպ, մայոնեզ։"]],
+["pork-shawarma-with-cheese","sandwiches","🥪",1950,["Pork Shawarma with Cheese","Шаурма со свининой с сыром","Շաուրմա խոզի մսով և պանրով"],["Pork, cheese, french fries, onion, tomato, parsley, ketchup, mayonnaise.","Свинина, сыр, картофель фри, лук, томаты, петрушка, кетчуп, майонез.","Խոզի միս, պանիր, կարտոֆիլ ֆրի, սոխ, լոլիկ, մաղադանոս, կետչուպ, մայոնեզ։"]],
+["philadelphia-with-cheese","sandwiches","🥪",2050,["Philadelphia with Cheese","Филадельфия с сыром","Ֆիլադելֆիա պանրով"],["Beef loin, cheese, onion, pepper, mayonnaise.","Говяжья вырезка, сыр, лук, перец, майонез.","Տավարի փափուկ միս, պանիր, սոխ, պղպեղ, մայոնեզ։"]],
+["four-seasons","sandwiches","🥪",1800,["Four Seasons","Четыре сезона","Չորս եղանակ"],["Chicken breast, lettuce, tomato, special sauce.","Куриная грудка, салат латук, томаты, фирменный соус.","Հավի կրծքամիս, սալաթի տերև, լոլիկ, հատուկ սոուս։"]],
+["chicken-honey-mustard","sandwiches","🥪",1800,["Chicken Honey Mustard","Курица с медово-горчичным соусом","Հավ մեղր-մանանեխի սոուսով"],["Chicken breast, lettuce, pickles, honey mustard sauce.","Куриная грудка, салат латук, маринованные огурцы, медово-горчичный соус.","Հավի կրծքամիս, սալաթի տերև, թթու վարունգ, մեղր-մանանեխի սոուս։"]],
+["mexican","sandwiches","🥪",1800,["Mexican","Мексиканский","Մեքսիկական"],["Chicken, fried onion, pepper, mayonnaise, ketchup.","Курица, жареный лук, перец, майонез, кетчуп.","Հավ, տապակած սոխ, պղպեղ, մայոնեզ, կետչուպ։"]],
+["chicken-wrap","sandwiches","🥪",1800,["Chicken Wrap","Куриный ролл","Հավի ռոլ"],["Chicken breast, lettuce, tomato, fries, ketchup, mayonnaise.","Куриная грудка, салат латук, томаты, картофель фри, кетчуп, майонез.","Հավի կրծքամիս, սալաթի տերև, լոլիկ, կարտոֆիլ ֆրի, կետչուպ, մայոնեզ։"]],
+["francisco","sandwiches","🥪",1800,["Francisco","Франциско","Ֆրանցիսկո"],["Chicken, melted cheese, lettuce, mayonnaise, corn.","Курица, расплавленный сыр, салат латук, майонез, кукуруза.","Հավ, հալած պանիր, սալաթի տերև, մայոնեզ, եգիպտացորեն։"]],
+["ghavurma","sandwiches","🥪",1800,["Ghavurma","Гавурма","Ղավուրմա"],["Beef, french fries, pickles, tomatoes, mayonnaise.","Говядина, картофель фри, маринованные огурцы, томаты, майонез.","Տավարի միս, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, մայոնեզ։"]],
+["indian-sandwich","sandwiches","🥪",1800,["Indian Sandwich","Индийский сэндвич","Հնդկական սենդվիչ"],["Chicken, fries, salad, coleslaw, lettuce, mayonnaise, ketchup, pepper.","Курица, картофель фри, салат, коул слоу, салат латук, майонез, кетчуп, перец.","Հավ, կարտոֆիլ ֆրի, աղցան, կոլսլոու, սալաթի տերև, մայոնեզ, կետչուպ, պղպեղ։"]],
+["escalope","sandwiches","🥪",1800,["Escalope","Эскалоп","Էսկալոպ"],["Chicken breast, cabbage salad, lettuce, fries, ketchup, mayonnaise.","Куриная грудка, капустный салат, салат латук, картофель фри, кетчуп, майонез.","Հավի կրծքամիս, կաղամբի աղցան, սալաթի տերև, կարտոֆիլ ֆրի, կետչուպ, մայոնեզ։"]],
+["chicken-ikipir-sandwich","sandwiches","🥪",1800,["Chicken Ikipir Sandwich","Сэндвич с курицей икипир","Սենդվիչ հավ իքիփիր"],["Chicken, french fries, pickles, tomatoes, mayonnaise.","Курица, картофель фри, маринованные огурцы, томаты, майонез.","Հավ, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, մայոնեզ։"]],
+["highway","sandwiches","🥪",1800,["Highway","Хайвей","Հայվեյ"],["Chicken, cheese, salad, coleslaw, lettuce, mayonnaise, mustard.","Курица, сыр, салат, коул слоу, салат латук, майонез, горчица.","Հավ, պանիր, աղցան, կոլսլոու, սալաթի տերև, մայոնեզ, մանանեխ։"]],
+["sujukh-with-cheese","sandwiches","🥪",1800,["Sujukh with Cheese","Суджух с сыром","Սուջուխ պանրով"],["Beef, cheese, tomatoes, pickles.","Говядина, сыр, томаты, маринованные огурцы.","Տավարի միս, պանիր, լոլիկ, թթու վարունգ։"]],
+["souvlaki","sandwiches","🥪",1800,["Souvlaki","Сувлаки","Սուվլակի"],["Chicken, french fries, coleslaw salad, lettuce, mayonnaise.","Курица, картофель фри, салат коул слоу, салат латук, майонез.","Հավ, կարտոֆիլ ֆրի, կոլսլոու աղցան, սալաթի տերև, մայոնեզ։"]],
+["spicy","sandwiches","🥪",1800,["Spicy","Острый","Կծու"],["Chicken breast, cabbage salad, lettuce, fries, ketchup, mayonnaise.","Куриная грудка, капустный салат, салат латук, картофель фри, кетчуп, майонез.","Հավի կրծքամիս, կաղամբի աղցան, սալաթի տերև, կարտոֆիլ ֆրի, կետչուպ, մայոնեզ։"]],
+["beef-kharouf","sandwiches","🥪",1800,["Beef Kharouf","Харуф с говядиной","Խարուֆ տավարի մսով"],["Beef, tomatoes, pickles.","Говядина, томаты, маринованные огурцы.","Տավարի միս, լոլիկ, թթու վարունգ։"]],
+["beef-tarator","sandwiches","🥪",1800,["Beef Tarator","Таратор с говядиной","Թարաթոր տավարի մսով"],["Beef, tomatoes, pickles, tahini sauce.","Говядина, томаты, маринованные огурцы, соус тахини.","Տավարի միս, լոլիկ, թթու վարունգ, թահինի սոուս։"]],
+["pitstop-hot-dog","sandwiches","🥪",1800,["Pitstop Hot Dog","Питстоп хот-дог","Պիտսթոփ հոթ դոգ"],["2 sausages, 2 cheeses, chips, tomatoes, pickles, ketchup, mayonnaise, mustard.","2 сосиски, двойной сыр, чипсы, томаты, маринованные огурцы, кетчуп, майонез, горчица.","2 երշիկ, կրկնակի պանիր, չիպս, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["roast-beef","sandwiches","🥪",1900,["Roast Beef","Ростбиф","Ռոստբիֆ"],["Beef, cheese, lettuce, tomatoes, special sauce.","Говядина, сыр, салат латук, томаты, фирменный соус.","Տավարի միս, պանիր, սալաթի տերև, լոլիկ, հատուկ սոուս։"]],
+["four-seasons-with-cheese","sandwiches","🥪",1950,["Four Seasons with Cheese","Четыре сезона с сыром","Չորս եղանակ պանրով"],["Chicken breast, cheese, lettuce, tomato, special sauce.","Куриная грудка, сыр, салат латук, томаты, фирменный соус.","Հավի կրծքամիս, պանիր, սալաթի տերև, լոլիկ, հատուկ սոուս։"]],
+["chicken-wrap-with-cheese","sandwiches","🥪",1950,["Chicken Wrap with Cheese","Куриный ролл с сыром","Հավի ռոլ պանրով"],["Chicken breast, cheese, lettuce, tomato, fries, ketchup, mayonnaise.","Куриная грудка, сыр, салат латук, томаты, картофель фри, кетчуп, майонез.","Հավի կրծքամիս, պանիր, սալաթի տերև, լոլիկ, կարտոֆիլ ֆրի, կետչուպ, մայոնեզ։"]],
+["chicken-club-sandwich","sandwiches","🥪",2000,["Chicken Club Sandwich","Куриный клаб-сэндвич","Հավով քլաբ սենդվիչ"],["Chicken, ham, cheese, lettuce, ketchup, mayonnaise.","Курица, ветчина, сыр, салат латук, кетчуп, майонез.","Հավ, խոզապուխտ, պանիր, սալաթի տերև, կետչուպ, մայոնեզ։"]],
+["spicy-with-cheese","sandwiches","🥪",2050,["Spicy with Cheese","Острый с сыром","Կծու պանրով"],["Chicken breast, cheese, cabbage salad, lettuce, fries, ketchup, mayonnaise.","Куриная грудка, сыр, капустный салат, салат латук, картофель фри, кетчуп, майонез.","Հավի կրծքամիս, պանիր, կաղամբի աղցան, սալաթի տերև, կարտոֆիլ ֆրի, կետչուպ, մայոնեզ։"]],
+["escalope-with-cheese","sandwiches","🥪",2050,["Escalope with Cheese","Эскалоп с сыром","Էսկալոպ պանրով"],["Chicken breast, cheese, cabbage salad, lettuce, fries, ketchup, mayonnaise.","Куриная грудка, сыр, капустный салат, салат латук, картофель фри, кетчуп, майонез.","Հավի կրծքամիս, պանիր, կաղամբի աղցան, սալաթի տերև, կարտոֆիլ ֆրի, կետչուպ, մայոնեզ։"]],
+["chicken-ikipir-with-cheese","sandwiches","🥪",2050,["Chicken Ikipir with Cheese","Курица икипир с сыром","Հավ իքիփիր պանրով"],["Chicken, cheese, french fries, pickles, tomatoes, mayonnaise.","Курица, сыр, картофель фри, маринованные огурцы, томаты, майонез.","Հավ, պանիր, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, մայոնեզ։"]],
+["indian-sandwich-with-cheese","sandwiches","🥪",2050,["Indian Sandwich with Cheese","Индийский сэндвич с сыром","Հնդկական սենդվիչ պանրով"],["Chicken, cheese, fries, salad, coleslaw, lettuce, mayonnaise, ketchup, pepper.","Курица, сыр, картофель фри, салат, коул слоу, салат латук, майонез, кетчуп, перец.","Հավ, պանիր, կարտոֆիլ ֆրի, աղցան, կոլսլոու, սալաթի տերև, մայոնեզ, կետչուպ, պղպեղ։"]],
+["cheesesteak","sandwiches","🥪",2100,["Cheesesteak","Чизстейк","Չիզսթեյք"],["Pork steak, cheese, mayonnaise, cabbage salad.","Свиной стейк, сыр, майонез, капустный салат.","Խոզի սթեյք, պանիր, մայոնեզ, կաղամբի աղցան։"]],
+["veggie-burger","burgers","🍔",1600,["Veggie Burger","Вегги бургер","Բանջարեղենային բուրգեր"],["Vegetable, cabbage salad, lettuce, tomato, ketchup, mayonnaise, french fries.","Овощи, капустный салат, салат латук, томаты, кетчуп, майонез, картофель фри.","Բանջարեղեն, կաղամբի աղցան, սալաթի տերև, լոլիկ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["hamburger","burgers","🍔",1800,["Hamburger","Гамбургер","Համբուրգեր"],["Beef, cabbage salad, lettuce, tomato, pickles, ketchup, mayonnaise, french fries.","Говядина, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի միս, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["chicken-fillet-burger","burgers","🍔",1800,["Chicken Fillet Burger","Бургер с куриным филе","Բուրգեր հավի ֆիլեով"],["Chicken fillet, cabbage salad, lettuce, ketchup, mayonnaise, fries.","Куриное филе, капустный салат, салат латук, кетчуп, майонез, картофель фри.","Հավի ֆիլե, կաղամբի աղցան, սալաթի տերև, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["pitaleppo-extra-garlic","burgers","🍔",1800,["Pitaleppo (Extra Garlic)","Питалеппо (с чесноком)","Պիտալեպպո (սխտորով)"],["Beef, cabbage salad, lettuce, tomato, pickles, ketchup, garlic sauce, french fries.","Говядина, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, чесночный соус, картофель фри.","Տավարի միս, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, սխտորի սոուս, կարտոֆիլ ֆրի։"]],
+["dynamite","burgers","🍔",1800,["Dynamite","Динамит","Դինամիտ"],["Chicken, cheese, cabbage salad, lettuce, mayonnaise, ketchup, mustard.","Курица, сыр, капустный салат, салат латук, майонез, кетчуп, горчица.","Հավ, պանիր, կաղամբի աղցան, սալաթի տերև, մայոնեզ, կետչուպ, մանանեխ։"]],
+["sujukh-burger","burgers","🍔",1800,["Sujukh Burger","Суджух бургер","Սուջուխ բուրգեր"],["Beef, tomatoes, pickles, ketchup, mayonnaise, french fries.","Говядина, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի միս, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["shawarma-burger","burgers","🍔",1900,["Shawarma Burger","Шаурма бургер","Շաուրմա բուրգեր"],["Chicken, french fries, pickles, tomatoes, ketchup, mayonnaise.","Курица, картофель фри, маринованные огурцы, томаты, кетчуп, майонез.","Հավ, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, կետչուպ, մայոնեզ։"]],
+["american-burger","burgers","🍔",2000,["American Burger","Американский бургер","Ամերիկյան բուրգեր"],["Beef, lettuce, tomato, pickle, ketchup, onion, mayonnaise, BBQ, mustard.","Говядина, салат латук, томаты, маринованные огурцы, кетчуп, лук, майонез, барбекю, горчица.","Տավարի միս, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, սոխ, մայոնեզ, բարբեքյու, մանանեխ։"]],
+["california-chicken-burger","burgers","🍔",2000,["California Chicken Burger","Калифорния чикен бургер","Կալիֆորնիա չիքեն բուրգեր"],["Chicken, lettuce, tomato, pickles, ketchup, mayonnaise, BBQ.","Курица, салат латук, томаты, маринованные огурцы, кетчуп, майонез, барбекю.","Հավ, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, բարբեքյու։"]],
+["ghavurma-burger","burgers","🍔",2000,["Ghavurma Burger","Бургер с гавурмой","Ղավուրմայով բուրգեր"],["Ghavurma, fries, pickles, tomatoes, mayonnaise.","Гавурма, картофель фри, маринованные огурцы, томаты, майонез.","Ղավուրմա, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, մայոնեզ։"]],
+["cheeseburger","burgers","🍔",2050,["Cheeseburger","Чизбургер","Չիզբուրգեր"],["Beef, cheese, cabbage salad, lettuce, tomato, pickles, ketchup, mayonnaise, french fries.","Говядина, сыр, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի միս, պանիր, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["chicken-fillet-burger-with-cheese","burgers","🍔",2050,["Chicken Fillet Burger with Cheese","Бургер с куриным филе и сыром","Բուրգեր հավի ֆիլեով և պանրով"],["Chicken fillet, cheese, cabbage salad, lettuce, ketchup, mayonnaise, fries.","Куриное филе, сыр, капустный салат, салат латук, кетчуп, майонез, картофель фри.","Հավի ֆիլե, պանիր, կաղամբի աղցան, սալաթի տերև, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["sujukh-burger-with-cheese","burgers","🍔",2050,["Sujukh Burger with Cheese","Суджух бургер с сыром","Սուջուխ բուրգեր պանրով"],["Beef, cheese, tomatoes, pickles, ketchup, mayonnaise, french fries.","Говядина, сыр, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի միս, պանիր, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["turbo-burger","burgers","🍔",2100,["Turbo Burger","Турбо бургер","Տուրբո բուրգեր"],["Beef, 2 cheeses, onion, ketchup, mayonnaise, mustard.","Говядина, двойной сыр, лук, кетчуп, майонез, горчица.","Տավարի միս, կրկնակի պանիր, սոխ, կետչուպ, մայոնեզ, մանանեխ։"]],
+["big-chicken-fillet-burger","burgers","🍔",2100,["Big Chicken Fillet Burger","Большой бургер с куриным филе","Մեծ բուրգեր հավի ֆիլեով"],["Large chicken fillet, cabbage salad, lettuce, ketchup, mayonnaise, fries.","Большое куриное филе, капустный салат, салат латук, кетчуп, майонез, картофель фри.","Մեծ հավի ֆիլե, կաղամբի աղցան, սալաթի տերև, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["double-cheese-burger","burgers","🍔",2100,["Double Cheese Burger","Двойной чизбургер","Կրկնակի չիզբուրգեր"],["Beef, 2 cheeses, cabbage salad, lettuce, tomato, pickles, ketchup, mayonnaise, fries.","Говядина, двойной сыр, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի միս, կրկնակի պանիր, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["pitangus","burgers","🍔",2200,["Pitangus","Питангус","Պիտանգուս"],["Beef, lettuce, tomatoes, pickles, special sauce.","Говядина, салат латук, томаты, маринованные огурцы, фирменный соус.","Տավարի միս, սալաթի տերև, լոլիկ, թթու վարունգ, հատուկ սոուս։"]],
+["pitsmash","burgers","🍔",2200,["Pitsmash","Питсмэш","Պիտսմաշ"],["Beef, cheese, lettuce, tomatoes, pickles, special sauce.","Говядина, сыр, салат латук, томаты, маринованные огурцы, фирменный соус.","Տավարի միս, պանիր, սալաթի տերև, լոլիկ, թթու վարունգ, հատուկ սոուս։"]],
+["mushroom-burger","burgers","🍔",2200,["Mushroom Burger","Грибной бургер","Սնկով բուրգեր"],["Beef, mushroom, lettuce, tomatoes, pickles, special sauce.","Говядина, грибы, салат латук, томаты, маринованные огурцы, фирменный соус.","Տավարի միս, սունկ, սալաթի տերև, լոլիկ, թթու վարունգ, հատուկ սոուս։"]],
+["egg-and-cheese-burger","burgers","🍔",2200,["Egg and Cheese Burger","Бургер с яйцом и сыром","Բուրգեր ձվով և պանրով"],["Beef, egg, cheese, coleslaw, lettuce, tomato, pickles, ketchup, mayonnaise, fries.","Говядина, яйцо, сыр, коул слоу, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի միս, ձու, պանիր, կոլսլոու, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["hot-dog-cheese-burger","burgers","🍔",2200,["Hot Dog Cheese Burger","Хот-дог чиз бургер","Հոթ դոգ չիզ բուրգեր"],["Beef, sausage, cabbage salad, lettuce, tomato, pickles, ketchup, mayonnaise, fries.","Говядина, сосиска, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի միս, երշիկ, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["american-burger-with-cheese","burgers","🍔",2250,["American Burger with Cheese","Американский бургер с сыром","Ամերիկյան բուրգեր պանրով"],["Beef, cheese, lettuce, tomato, pickle, onion, ketchup, mayonnaise, BBQ, mustard.","Говядина, сыр, салат латук, томаты, маринованные огурцы, лук, кетчуп, майонез, барбекю, горчица.","Տավարի միս, պանիր, սալաթի տերև, լոլիկ, թթու վարունգ, սոխ, կետչուպ, մայոնեզ, բարբեքյու, մանանեխ։"]],
+["california-chicken-cheese","burgers","🍔",2250,["California Chicken Cheese","Калифорния чикен с сыром","Կալիֆորնիա չիքեն պանրով"],["Chicken, cheese, lettuce, tomato, pickles, ketchup, mayonnaise, BBQ.","Курица, сыр, салат латук, томаты, маринованные огурцы, кетчуп, майонез, барбекю.","Հավ, պանիր, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, բարբեքյու։"]],
+["cheeky-cheese","burgers","🍔",2300,["Cheeky Cheese","Чики чиз","Չիկի չիզ"],["Chicken breast (grilled), cheddar, mozzarella, lettuce, pickles, special sauce.","Куриная грудка гриль, чеддер, моцарелла, салат латук, маринованные огурцы, фирменный соус.","Գրիլ հավի կրծքամիս, չեդդեր, մոցարելլա, սալաթի տերև, թթու վարունգ, հատուկ սոուս։"]],
+["double-meat-burger","burgers","🍔",2300,["Double Meat Burger","Двойной мясной бургер","Կրկնակի մսով բուրգեր"],["Double beef, cabbage salad, lettuce, tomato, pickles, ketchup, mayonnaise, fries.","Двойная говядина, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Կրկնակի տավարի միս, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["big-chicken-fillet-burger-with-cheese","burgers","🍔",2350,["Big Chicken Fillet Burger with Cheese","Большой бургер с куриным филе и сыром","Մեծ բուրգեր հավի ֆիլեով և պանրով"],["Chicken fillet, cheese, cabbage salad, lettuce, ketchup, mayonnaise, fries.","Куриное филе, сыр, капустный салат, салат латук, кетчуп, майонез, картофель фри.","Հավի ֆիլե, պանիր, կաղամբի աղցան, սալաթի տերև, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["american-extra-burger","burgers","🍔",2500,["American Extra Burger","Американский экстра бургер","Ամերիկյան էքստրա բուրգեր"],["Beef, cheese, bacon, lettuce, tomato, pickle, onion, ketchup, mayonnaise, BBQ, mustard.","Говядина, сыр, бекон, салат латук, томаты, маринованные огурцы, лук, кетчуп, майонез, барбекю, горчица.","Տավարի միս, պանիր, բեկոն, սալաթի տերև, լոլիկ, թթու վարունգ, սոխ, կետչուպ, մայոնեզ, բարբեքյու, մանանեխ։"]],
+["pitangus-mushroom","burgers","🍔",2500,["Pitangus Mushroom","Питангус с грибами","Պիտանգուս սնկով"],["Beef, mushroom, lettuce, tomatoes, pickles, special sauce.","Говядина, грибы, салат латук, томаты, маринованные огурцы, фирменный соус.","Տավարի միս, սունկ, սալաթի տերև, լոլիկ, թթու վարունգ, հատուկ սոուս։"]],
+["double-meat-burger-with-cheese","burgers","🍔",2550,["Double Meat Burger with Cheese","Двойной мясной бургер с сыром","Կրկնակի մսով բուրգեր պանրով"],["Double beef, cheese, cabbage salad, lettuce, tomato, pickles, ketchup, mayonnaise, fries.","Двойная говядина, сыр, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Կրկնակի տավարի միս, պանիր, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["chirish-burger","burgers","🍔",2800,["Chirish Burger","Чириш бургер","Չիրիշ բուրգեր"],["Double ghavurma, fries, pickles, tomatoes, mayonnaise.","Двойная гавурма, картофель фри, маринованные огурцы, томаты, майонез.","Կրկնակի ղավուրմա, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, մայոնեզ։"]],
+["jumbo-burger","burgers","🍔",2900,["Jumbo Burger","Джамбо бургер","Ջամբո բուրգեր"],["3 Beef, cabbage salad, lettuce, tomato, pickles, ketchup, mayonnaise, french fries.","3 говяжьи котлеты, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի 3 կոտլետ, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["pitstop-burger","burgers","🍔",3000,["Pitstop Burger","Питстоп бургер","Պիտսթոփ բուրգեր"],["2 Beef, 2 cheeses, coleslaw, lettuce, tomato, pickles, ketchup, mayonnaise, french fries.","2 говяжьи котлеты, двойной сыр, коул слоу, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի 2 կոտլետ, կրկնակի պանիր, կոլսլոու, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["pitstop-fillet","burgers","🍔",3000,["Pitstop Fillet","Питстоп филе","Պիտսթոփ ֆիլե"],["Double chicken fillet, 2 cheeses, cabbage salad, lettuce, ketchup, mayonnaise, fries.","Двойное куриное филе, двойной сыр, капустный салат, салат латук, кетчуп, майонез, картофель фри.","Կրկնակի հավի ֆիլե, կրկնակի պանիր, կաղամբի աղցան, սալաթի տերև, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["jumbo-burger-with-cheese","burgers","🍔",3200,["Jumbo Burger with Cheese","Джамбо бургер с сыром","Ջամբո բուրգեր պանրով"],["3 Beef, 3 cheeses, cabbage salad, lettuce, tomatoes, pickles, ketchup, mayonnaise, french fries.","3 говяжьи котлеты, тройной сыр, капустный салат, салат латук, томаты, маринованные огурцы, кетчуп, майонез, картофель фри.","Տավարի 3 կոտլետ, եռակի պանիր, կաղամբի աղցան, սալաթի տերև, լոլիկ, թթու վարունգ, կետչուպ, մայոնեզ, կարտոֆիլ ֆրի։"]],
+["rice","plates","🍽️",1150,["Rice","Рис","Բրինձ"],["Rice","Рис","Բրինձ"]],
+["four-seasons-meal","plates","🍽️",2400,["Four Seasons Meal","Обед «Четыре сезона»","«Չորս եղանակ» լանչ"],["Four Seasons, fries, pickles, tomatoes, cocktail sauce, coleslaw.","«Четыре сезона», картофель фри, маринованные огурцы, томаты, коктейльный соус, коул слоу.","«Չորս եղանակ», կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, կոկտեյլ սոուս, կոլսլոու։"]],
+["chicken-wrap-meal","plates","🍽️",2400,["Chicken Wrap Meal","Обед с куриным роллом","Լանչ հավի ռոլով"],["Chicken wrap, fries, pickles, tomatoes, cocktail sauce, coleslaw.","Куриный ролл, картофель фри, маринованные огурцы, томаты, коктейльный соус, коул слоу.","Հավի ռոլ, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, կոկտեյլ սոուս, կոլսլոու։"]],
+["mexican-rice-salad-garlic-sauce-bread","plates","🍽️",2600,["Mexican + rice + salad + garlic sauce + bread","Мексиканский + рис + салат + чесночный соус + хлеб","Մեքսիկական + բրինձ + աղցան + սխտորի սոուս + հաց"],["Mexican, rice, salad, garlic sauce, bread.","Мексиканский, рис, салат, чесночный соус, хлеб.","Մեքսիկական, բրինձ, աղցան, սխտորի սոուս, հաց։"]],
+["chicken-ikipir-rice-salad-garlic-sauce-bread","plates","🍽️",2600,["Chicken ikipir + rice + salad + garlic sauce + bread","Курица икипир + рис + салат + чесночный соус + хлеб","Հավ իքիփիր + բրինձ + աղցան + սխտորի սոուս + հաց"],["Chicken ikipir, rice, salad, garlic sauce, bread.","Курица икипир, рис, салат, чесночный соус, хлеб.","Հավ իքիփիր, բրինձ, աղցան, սխտորի սոուս, հաց։"]],
+["souvlaki-rice-salad-garlic-sauce-bread","plates","🍽️",2600,["Souvlaki + rice + salad + garlic sauce + bread","Сувлаки + рис + салат + чесночный соус + хлеб","Սուվլակի + բրինձ + աղցան + սխտորի սոուս + հաց"],["Souvlaki, rice, salad, garlic sauce, bread.","Сувлаки, рис, салат, чесночный соус, хлеб.","Սուվլակի, բրինձ, աղցան, սխտորի սոուս, հաց։"]],
+["chicken-shawarma-rice-salad-garlic-sauce-bread","plates","🍽️",2600,["Chicken shawarma + rice + salad + garlic sauce + bread","Шаурма с курицей + рис + салат + чесночный соус + хлеб","Շաուրմա հավով + բրինձ + աղցան + սխտորի սոուս + հաց"],["Chicken shawarma, rice, salad, garlic sauce, bread.","Шаурма с курицей, рис, салат, чесночный соус, хлеб.","Շաուրմա հավով, բրինձ, աղցան, սխտորի սոուս, հաց։"]],
+["chicken-ikipir-plate","plates","🍽️",3300,["Chicken Ikipir Plate","Тарелка с курицей икипир","Հավ իքիփիր ափսե"],["Chicken ikipir, fries, pickles, tomatoes, garlic sauce, coleslaw.","Курица икипир, картофель фри, маринованные огурцы, томаты, чесночный соус, коул слоу.","Հավ իքիփիր, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, սխտորի սոուս, կոլսլոու։"]],
+["souvlaki-plate","plates","🍽️",3300,["Souvlaki Plate","Тарелка с сувлаки","Սուվլակի ափսե"],["Souvlaki, fries, pickles, tomatoes, garlic sauce, coleslaw.","Сувлаки, картофель фри, маринованные огурцы, томаты, чесночный соус, коул слоу.","Սուվլակի, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, սխտորի սոուս, կոլսլոու։"]],
+["ghavurma-plate","plates","🍽️",3500,["Ghavurma Plate","Тарелка с гавурмой","Ղավուրմայով ափսե"],["Ghavurma, fries, pickles, tomatoes, garlic sauce, coleslaw.","Гавурма, картофель фри, маринованные огурцы, томаты, чесночный соус, коул слоу.","Ղավուրմա, կարտոֆիլ ֆրի, թթու վարունգ, լոլիկ, սխտորի սոուս, կոլսլոու։"]],
+["french-fries","appetizers","🍟",900,["French Fries","Картофель фри","Կարտոֆիլ ֆրի"],["200 g of fries","200 г картофеля фри","200 գ կարտոֆիլ ֆրի"]],
+["wedges","appetizers","🍟",1050,["Wedges","Картофельные дольки","Կարտոֆիլի կտորներ"],["Country fries wedges","Картофельные дольки по-деревенски","Գյուղական կարտոֆիլի կտորներ"]],
+["mozzarella-sticks-5-pcs","appetizers","🍟",1600,["Mozzarella Sticks (5 pcs)","Палочки моцарелла (5 шт.)","Մոցարելլայի ձողիկներ (5 հատ)"],["Mozzarella sticks, 5 pieces","Палочки моцарелла, 5 шт.","Մոցարելլայի ձողիկներ, 5 հատ"]],
+["chicken-nuggets","appetizers","🍟",1700,["Chicken Nuggets","Куриные наггетсы","Հավի նագեթսներ"],["10 pcs","10 шт.","10 հատ"]],
+["onion-rings-6-pcs","appetizers","🍟",1700,["Onion Rings (6 pcs)","Луковые кольца (6 шт.)","Սոխի օղակներ (6 հատ)"],["","",""]],
+["mozzarella-sticks-8-pcs","appetizers","🍟",2100,["Mozzarella Sticks (8 pcs)","Палочки моцарелла (8 шт.)","Մոցարելլայի ձողիկներ (8 հատ)"],["Mozzarella sticks, 8 pieces","Палочки моцарелла, 8 шт.","Մոցարելլայի ձողիկներ, 8 հատ"]],
+["happy-box","appetizers","🍟",2300,["Happy Box","Хэппи бокс","Հեփի բոքս"],["Chicken breast, fries, cheese sauce, mayonnaise.","Куриная грудка, картофель фри, сырный соус, майонез.","Հավի կրծքամիս, կարտոֆիլ ֆրի, պանրի սոուս, մայոնեզ։"]],
+["coleslaw","salads","🥗",900,["Coleslaw","Коул слоу","Կոլսլոու"],["","",""]],
+["hummus-with-bread","salads","🥗",1200,["Hummus with Bread","Хумус с хлебом","Հումուս հացով"],["Hummus and bread","Хумус и хлеб","Հումուս և հաց"]],
+["caesar-salad","salads","🥗",1800,["Caesar Salad","Салат Цезарь","Կեսար աղցան"],["Chicken breast, mozzarella, lettuce, Caesar sauce, pretzels.","Куриная грудка, моцарелла, салат латук, соус цезарь, крендельки.","Հավի կրծքամիս, մոցարելլա, սալաթի տերև, կեսար սոուս, պրետցելներ։"]],
+["fattoush-salad","salads","🥗",1800,["Fattoush Salad","Салат фаттуш","Ֆաթուշ աղցան"],["Tomato, lettuce, cucumber, fattoush sauce, fried sausage.","Томаты, салат латук, огурцы, соус фаттуш, жареная сосиска.","Լոլիկ, սալաթի տերև, վարունգ, ֆաթուշի սոուս, տապակած երշիկ։"]],
+["greek-salad","salads","🥗",1800,["Greek Salad","Греческий салат","Հունական աղցան"],["Lettuce, cucumber, tomato, olive, feta cheese, Greek sauce.","Салат латук, огурцы, томаты, оливки, сыр фета, греческий соус.","Սալաթի տերև, վարունգ, լոլիկ, ձիթապտուղ, ֆետա պանիր, հունական սոուս։"]],
+["falafel-salad","salads","🥗",1900,["Falafel Salad","Салат с фалафелем","Աղցան ֆալաֆելով"],["Falafel, tomatoes, cucumbers, tahini sauce.","Фалафель, томаты, огурцы, соус тахини.","Ֆալաֆել, լոլիկ, վարունգ, թահինի սոուս։"]],
+["cocktail-sauce","sauces","🥫",300,["Cocktail Sauce","Коктейльный соус","Կոկտեյլ սոուս"],["35 g","35 г","35 գ"]],
+["cheese-sauce","sauces","🥫",300,["Cheese Sauce","Сырный соус","Պանրի սոուս"],["35 g","35 г","35 գ"]],
+["garlic-sauce","sauces","🥫",300,["Garlic Sauce","Чесночный соус","Սխտորի սոուս"],["35 g","35 г","35 գ"]],
+["jalape-o","sauces","🥫",300,["Jalapeño","Халапеньо","Խալապենո"],["Jalapeño","Халапеньо","Խալապենո"]],
+["bbq-sauce","sauces","🥫",300,["BBQ Sauce","Соус барбекю","Բարբեքյու սոուս"],["","",""]],
+["oregano-sauce","sauces","🥫",300,["Oregano Sauce","Соус с орегано","Օրեգանոյի սոուս"],["35 g","35 г","35 գ"]],
+["espresso","hot-drinks","☕",600,["Espresso","Эспрессо","Էսպրեսո"],["Strong, classic espresso.","Крепкий классический эспрессо.","Դասական ուժեղ էսպրեսո։"]],
+["cappuccino","hot-drinks","☕",900,["Cappuccino","Капучино","Կապուչինո"],["Espresso with steamed milk foam.","Эспрессо с молочной пенкой.","Էսպրեսո կաթի փրփուրով։"]],
+["tea","hot-drinks","🍵",500,["Tea","Чай","Թեյ"],["Black or green tea, ask for flavours.","Чёрный или зелёный чай, уточняйте вкусы.","Սև կամ կանաչ թեյ, հարցրեք համերի մասին։"]],
+["cola","cold-drinks","🥤",500,["Cola","Кола","Կոլա"],["Chilled cola.","Охлаждённая кола.","Սառեցրած կոլա։"]],
+["lemonade","cold-drinks","🍋",900,["Lemonade","Лимонад","Լիմոնադ"],["Fresh homemade-style lemonade.","Освежающий лимонад.","Թարմ լիմոնադ։"]],
+["iced-latte","cold-drinks","🧊",1100,["Iced Latte","Айс латте","Սառը լատտե"],["Espresso with cold milk and ice.","Эспрессо с холодным молоком и льдом.","Էսպրեսո սառը կաթով և սառույցով։"]],
+["chips","snacks","🥔",700,["Chips","Чипсы","Չիպսեր"],["Crunchy chips, several flavours.","Хрустящие чипсы, разные вкусы.","Խրթխրթան չիպսեր, տարբեր համեր։"]],
+["popcorn","snacks","🍿",800,["Popcorn","Попкорн","Պոպկորն"],["Fresh popcorn for game night.","Свежий попкорн для игрового вечера.","Թարմ պոպկորն խաղային երեկոյի համար։"]],
+["cookies","snacks","🍪",600,["Cookies","Печенье","Թխվածքաբլիթ"],["Sweet cookies.","Сладкое печенье.","Քաղցր թխվածքաբլիթ։"]],
+["hookah-classic","hookah","💨",5000,["Classic Hookah","Кальян классический","Դասական նարգիլե"],["Choose your flavour with the staff.","Вкус выбирайте вместе с персоналом.","Համը ընտրեք անձնակազմի հետ։"]],
+["hookah-fruit","hookah","🍎",6500,["Fruit Bowl Hookah","Кальян на фрукте","Նարգիլե մրգով"],["Served on a fruit bowl, ask for flavours.","Подаётся на фрукте, уточняйте вкусы.","Մատուցվում է մրգով, հարցրեք համերի մասին։"]],
+["hookah-mint","hookah","🌿",5500,["Mint Hookah","Мятный кальян","Անանուխով նարգիլե"],["Cool and fresh mint flavour.","Прохладный мятный вкус.","Զով անանուխի համ։"]]];
+const LI={en:0,ru:1,hy:2};
+const BASE={hy:"/",ru:"/ru/",en:"/en/"}, SEC=["prices","events","faq","location"];
+let lang=(new URLSearchParams(location.search).get("l")||(function(){try{return localStorage.getItem("xmenu-lang")}catch(e){return null}})()||"hy"); if(!BASE[lang])lang="hy";
+const $=s=>document.querySelector(s), app=$("#app");
+const fmt=n=>n.toLocaleString("en-US").replace(/,/g," ")+"֏";
+const T=(a)=>a[LI[lang]];
+function pic(it){return `<div class="pic"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
+function items(key){return D.filter(d=>d[1]===key).map(d=>({id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]}))}
+function render(){
+  const u=UI[lang]; $("#q").placeholder=u.ph; document.documentElement.lang=lang; $("#pill").textContent=u.menu;
+  document.querySelectorAll("#lang a").forEach(a=>a.classList.toggle("on",a.dataset.l===lang));
+  const nav=document.querySelectorAll(".top nav a"); u.nav.forEach((t,i)=>{nav[i].textContent=t; if(SEC[i]) nav[i].href=BASE[lang]+"#"+SEC[i]}); nav[4].textContent=u.menu; $("#homelink").href=BASE[lang];
+  const path=location.hash.replace(/^#\/?/,"").split("/").filter(Boolean);
+  const cat=CATS.find(c=>c.id===path[0]); const sub=cat&&cat.subs&&cat.subs.find(s=>s.id===path[1]);
+  let html="";
+  if(!cat){
+    html=`<div class="mhead"><h1>${u.menu}</h1><p>${u.lead}</p></div><div class="cats">${CATS.map(c=>`<button class="cat" data-go="${c.id}"><span class="ci">${c.e}</span><span><b>${T(c.n)}</b></span></button>`).join("")}</div>`;
+  } else if(cat.subs&&!sub){
+    html=`<div class="crumbs2"><button data-go="">← ${u.back}</button><span>${u.all} / ${T(cat.n)}</span></div><div class="mhead"><h1>${T(cat.n)}</h1></div>
+    <div class="cats">${cat.subs.map(s=>`<button class="cat" data-go="${cat.id}/${s.id}"><span class="ci">${s.e}</span><span><b>${T(s.n)}</b><small>${items(s.id).length} ${u.items}</small></span></button>`).join("")}</div>`;
+  } else {
+    const key=sub?sub.id:cat.id, list=items(key), back=sub?cat.id:"";
+    html=`<div class="crumbs2"><button data-go="${back}">← ${u.back}</button><span>${u.all} / ${sub?T(cat.n)+" / "+T(sub.n):T(cat.n)}</span></div><div class="mhead"><h1>${T((sub||cat).n)}</h1></div>
+    <div class="items">${list.map(i=>`<button class="card" data-item="${i.id}">${pic(i)}<div class="info"><h3>${T(i.n)}</h3><span class="price">${fmt(i.p)}</span></div></button>`).join("")}</div>`;
+  }
+  app.innerHTML=html; window.scrollTo({top:0});
+}
+function openItem(id){
+  const d=D.find(x=>x[0]===id), i={id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]};
+  $("#sheet").innerHTML=`<button class="x" aria-label="Close" data-close>✕</button>${pic(i)}<div class="body"><h2>${T(i.n)}</h2><span class="price">${fmt(i.p)}</span><p>${T(i.d)}</p></div>`;
+  $("#modal").classList.add("open"); $("#modal").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
+}
+function closeItem(){$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true");document.body.style.overflow=""}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]"); if(g){location.hash="#/"+g.dataset.go;return}
+  const it=e.target.closest("[data-item]"); if(it){openItem(it.dataset.item);return}
+  if(e.target.closest("[data-close]")||e.target===$("#modal")){closeItem();return}
+  const l=e.target.closest("#lang a"); if(l){e.preventDefault();lang=l.dataset.l;try{localStorage.setItem("xmenu-lang",lang)}catch(e){};Q.trim()?($("#q").placeholder=UI[lang].ph,renderSearch()):render();return}
+  const n=e.target.closest(".top nav a"); if(n&&n.dataset.n!=="menu"){e.preventDefault()}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeItem()});
+window.addEventListener("hashchange",()=>{closeItem();if(Q){Q="";$("#q").value="";$(".sbox").classList.remove("has")}render()});
+
+let Q="";
+const norm=s=>(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+function pathOf(key){for(const c of CATS){if(c.id===key)return T(c.n);for(const s of (c.subs||[]))if(s.id===key)return T(c.n)+" · "+T(s.n)}return ""}
+function renderSearch(){
+  const u=UI[lang], q=norm(Q), words=q.split(/\s+/).filter(Boolean);
+  const hits=D.filter(d=>{const hay=norm(d[4].join(" ")+" "+d[5].join(" "));return words.every(w=>hay.includes(w))});
+  app.innerHTML=hits.length?`<div class="rcount">${hits.length} ${u.res}</div><div class="items">${hits.map(d=>{const i={id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]};return `<button class="card" data-item="${i.id}">${pic(i)}<div class="info"><div><h3>${T(i.n)}</h3><span class="cpath">${pathOf(d[1])}</span></div><span class="price">${fmt(i.p)}</span></div></button>`}).join("")}</div>`:`<div class="mhead"><h1 style="font-size:24px">${u.none}</h1></div>`;
+}
+function applyQ(){const b=$(".sbox");b.classList.toggle("has",!!Q);if(Q.trim())renderSearch();else render()}
+$("#q").addEventListener("input",e=>{Q=e.target.value;applyQ()});
+$("#qx").addEventListener("click",()=>{Q="";$("#q").value="";applyQ();$("#q").focus()});
+function stagger(){document.querySelectorAll(".cats .cat").forEach((c,i)=>c.style.setProperty("--i",i))}
+new MutationObserver(stagger).observe(document.getElementById("app"),{childList:true});stagger();
+render();
+</script>
+</body>
+</html>
