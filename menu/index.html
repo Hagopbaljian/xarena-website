@@ -242,6 +242,7 @@ const D=[
 ["coffee-latte","hot-drinks","☕",900,["Coffee Latte","Кофе латте","Սուրճ լատտե"],["Espresso with plenty of steamed milk.","Эспрессо с большим количеством горячего молока.","Էսպրեսո շատ տաք կաթով։"]],
 ["black-tea","hot-drinks","🍵",700,["Black Tea","Чёрный чай","Սև թեյ"],["Hot black tea.","Горячий чёрный чай.","Տաք սև թեյ։"]],
 ["green-tea","hot-drinks","🍵",700,["Green Tea","Зелёный чай","Կանաչ թեյ"],["Hot green tea.","Горячий зелёный чай.","Տաք կանաչ թեյ։"]],
+["hot-chocolate","hot-drinks","☕",700,["Hot Chocolate","Горячий шоколад","Տաք շոկոլադ"],["Rich and creamy hot chocolate.","Густой и нежный горячий шоколад.","Թանձր և նուրբ տաք շոկոլադ։"]],
 ["pepsi","cold-drinks","🥤",400,["Pepsi 0.25 L","Pepsi 0,25 л","Pepsi 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
 ["pepsi-zero","cold-drinks","🥤",400,["Pepsi Zero Sugar 0.25 L","Pepsi без сахара 0,25 л","Pepsi առանց շաքարի 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
 ["mirinda-orange","cold-drinks","🥤",400,["Mirinda Orange 0.25 L","Mirinda апельсин 0,25 л","Mirinda նարինջ 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
@@ -257,6 +258,9 @@ const D=[
 ["redbull-sugarfree","cold-drinks","🥤",1100,["Red Bull Sugar Free","Red Bull без сахара","Red Bull առանց շաքարի"],["","",""]],
 ["redbull-tropical","cold-drinks","🥤",1100,["Red Bull Tropical","Red Bull тропический","Red Bull տրոպիկ"],["","",""]],
 ["max-power","cold-drinks","🥤",600,["Max Power","Max Power","Max Power"],["","",""]],
+["cold-americano","cold-drinks","🧊",900,["Cold Americano","Холодный американо","Սառը ամերիկանո"],["Espresso with cold water and ice.","Эспрессо с холодной водой и льдом.","Էսպրեսո սառը ջրով և սառույցով։"]],
+["cold-latte","cold-drinks","🧊",1000,["Cold Latte","Холодный латте","Սառը լատտե"],["Espresso with cold milk and ice.","Эспрессо с холодным молоком и льдом.","Էսպրեսո սառը կաթով և սառույցով։"]],
+["cold-cappuccino","cold-drinks","🧊",1000,["Cold Cappuccino","Холодный капучино","Սառը կապուչինո"],["Espresso, cold milk, milk foam and ice.","Эспрессо, холодное молоко, молочная пенка и лёд.","Էսպրեսո, սառը կաթ, կաթի փրփուր և սառույց։"]],
 ["nutella-bready","snacks","🍫",600,["Nutella B-ready","Nutella B-ready","Nutella B-ready"],["","",""]],
 ["mars","snacks","🍫",600,["Mars","Mars","Mars"],["","",""]],
 ["bounty","snacks","🍫",600,["Bounty","Bounty","Bounty"],["","",""]],
@@ -288,7 +292,7 @@ const $=s=>document.querySelector(s), app=$("#app");
 const fmt=n=>n.toLocaleString("en-US").replace(/,/g," ")+"֏";
 const T=(a)=>a[LI[lang]];
 const FULL=new Set([]);
-function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=3" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
+function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=4" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
 function items(key){return D.filter(d=>d[1]===key).map(d=>({id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]}))}
 function render(){
   const u=UI[lang]; $("#q").placeholder=u.ph; document.documentElement.lang=lang; $("#pill").textContent=u.menu;
