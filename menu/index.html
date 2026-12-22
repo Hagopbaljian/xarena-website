@@ -243,17 +243,17 @@ const D=[
 ["black-tea","hot-drinks","🍵",700,["Black Tea","Чёрный чай","Սև թեյ"],["Hot black tea.","Горячий чёрный чай.","Տաք սև թեյ։"]],
 ["green-tea","hot-drinks","🍵",700,["Green Tea","Зелёный чай","Կանաչ թեյ"],["Hot green tea.","Горячий зелёный чай.","Տաք կանաչ թեյ։"]],
 ["hot-chocolate","hot-drinks","☕",700,["Hot Chocolate","Горячий шоколад","Տաք շոկոլադ"],["Rich and creamy hot chocolate.","Густой и нежный горячий шоколад.","Թանձր և նուրբ տաք շոկոլադ։"]],
-["pepsi","cold-drinks","🥤",400,["Pepsi 0.25 L","Pepsi 0,25 л","Pepsi 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
-["pepsi-zero","cold-drinks","🥤",400,["Pepsi Zero Sugar 0.25 L","Pepsi без сахара 0,25 л","Pepsi առանց շաքարի 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
-["mirinda-orange","cold-drinks","🥤",400,["Mirinda Orange 0.25 L","Mirinda апельсин 0,25 л","Mirinda նարինջ 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
-["7up","cold-drinks","🥤",400,["7UP 0.25 L","7UP 0,25 л","7UP 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
-["lipton-lemon","cold-drinks","🥤",700,["Lipton Lemon 0.5 L","Lipton лимон 0,5 л","Lipton կիտրոն 0,5 լ"],["0.5 L","0,5 л","0,5 լ"]],
-["lipton-peach","cold-drinks","🥤",700,["Lipton Peach 0.5 L","Lipton персик 0,5 л","Lipton դեղձ 0,5 լ"],["0.5 L","0,5 л","0,5 լ"]],
-["lipton-green","cold-drinks","🥤",700,["Lipton Green Tea 0.5 L","Lipton зелёный чай 0,5 л","Lipton կանաչ թեյ 0,5 լ"],["0.5 L","0,5 л","0,5 լ"]],
+["pepsi","cold-drinks","🥤",400,["Pepsi 0.25 L","Pepsi 0,25 л","Pepsi 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
+["pepsi-zero","cold-drinks","🥤",400,["Pepsi Zero Sugar 0.25 L","Pepsi без сахара 0,25 л","Pepsi առանց շաքարի 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
+["mirinda-orange","cold-drinks","🥤",400,["Mirinda Orange 0.25 L","Mirinda апельсин 0,25 л","Mirinda նարինջ 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
+["7up","cold-drinks","🥤",400,["7UP 0.25 L","7UP 0,25 л","7UP 0,25 լ"],["0.25 L","0,25 л","0,25 լ"]],
+["lipton-lemon","cold-drinks","🥤",700,["Lipton Lemon 0.5 L","Lipton лимон 0,5 л","Lipton կիտրոն 0,5 լ"],["0.5 L","0,5 л","0,5 լ"]],
+["lipton-peach","cold-drinks","🥤",700,["Lipton Peach 0.5 L","Lipton персик 0,5 л","Lipton դեղձ 0,5 լ"],["0.5 L","0,5 л","0,5 լ"]],
+["lipton-green","cold-drinks","🥤",700,["Lipton Green Tea 0.5 L","Lipton зелёный чай 0,5 л","Lipton կանաչ թեյ 0,5 լ"],["0.5 L","0,5 л","0,5 լ"]],
 ["water","cold-drinks","🥤",400,["Water","Вода","Ջուր"],["","",""]],
 ["sparkling-water","cold-drinks","🥤",400,["Sparkling Water","Газированная вода","Գազավորված ջուր"],["","",""]],
-["apple-juice","cold-drinks","🥤",400,["J7 Apple Juice 0.2 L","Сок J7 яблочный 0,2 л","J7 խնձորի հյութ 0,2 լ"],["0.2 L","0,2 л","0,2 լ"]],
-["orange-juice","cold-drinks","🥤",400,["J7 Orange Juice 0.2 L","Сок J7 апельсиновый 0,2 л","J7 նարնջի հյութ 0,2 լ"],["0.2 L","0,2 л","0,2 լ"]],
+["apple-juice","cold-drinks","🥤",400,["J7 Apple Juice 0.2 L","Сок J7 яблочный 0,2 л","J7 խնձորի հյութ 0,2 լ"],["0.2 L","0,2 л","0,2 լ"]],
+["orange-juice","cold-drinks","🥤",400,["J7 Orange Juice 0.2 L","Сок J7 апельсиновый 0,2 л","J7 նարնջի հյութ 0,2 լ"],["0.2 L","0,2 л","0,2 լ"]],
 ["redbull","cold-drinks","🥤",1100,["Red Bull","Red Bull","Red Bull"],["","",""]],
 ["redbull-sugarfree","cold-drinks","🥤",1100,["Red Bull Sugar Free","Red Bull без сахара","Red Bull առանց շաքարի"],["","",""]],
 ["redbull-tropical","cold-drinks","🥤",1100,["Red Bull Tropical","Red Bull тропический","Red Bull տրոպիկ"],["","",""]],
@@ -296,7 +296,7 @@ const $=s=>document.querySelector(s), app=$("#app");
 const fmt=n=>n.toLocaleString("en-US").replace(/,/g," ")+"֏";
 const T=(a)=>a[LI[lang]];
 const FULL=new Set([]);
-function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=9" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
+function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=10" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
 function items(key){return D.filter(d=>d[1]===key).map(d=>({id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]}))}
 function render(){
   const u=UI[lang]; $("#q").placeholder=u.ph; document.documentElement.lang=lang; $("#pill").textContent=u.menu;
