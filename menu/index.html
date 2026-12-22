@@ -74,7 +74,12 @@ transition:transform .25s,border-color .25s,box-shadow .25s;font-family:var(--f)
 .sbox.has #qx{display:block}
 .rcount{color:var(--mut,#b9a99a);margin:18px 0 -8px;font-size:14px}
 .card .cpath{display:block;font-size:12px;color:#b9a99a;margin-top:3px;font-weight:500}
-.pic.ok{background:#fff}
+.pic.ok{background:radial-gradient(ellipse 85% 80% at 50% 42%,#fffaf1 0%,#fbead0 48%,#e2b77e 100%)}
+.pic.ok img.real{mix-blend-mode:multiply}
+.pic.ok::after{content:"";position:absolute;inset:0;box-shadow:inset 0 -26px 34px -24px rgba(60,32,6,.45);pointer-events:none}
+.pic.full.ok{background:#1a1108}
+.pic.full.ok img.real{mix-blend-mode:normal;object-fit:cover}
+body{background-image:radial-gradient(900px 520px at 12% -5%,rgba(255,150,50,.16),transparent 70%),radial-gradient(800px 600px at 105% 35%,rgba(255,169,77,.10),transparent 70%);background-attachment:fixed}
 .card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
 .card .pic{flex:none;width:100%}
 .card .info{flex:1}
@@ -229,9 +234,12 @@ const D=[
 ["jalape-o","sauces","🥫",300,["Jalapeño","Халапеньо","Խալապենո"],["Jalapeño","Халапеньо","Խալապենո"]],
 ["bbq-sauce","sauces","🥫",300,["BBQ Sauce","Соус барбекю","Բարբեքյու սոուս"],["","",""]],
 ["oregano-sauce","sauces","🥫",300,["Oregano Sauce","Соус с орегано","Օրեգանոյի սոուս"],["35 g","35 г","35 գ"]],
-["espresso","hot-drinks","☕",600,["Espresso","Эспрессо","Էսպրեսո"],["Strong, classic espresso.","Крепкий классический эспрессо.","Դասական ուժեղ էսպրեսո։"]],
-["cappuccino","hot-drinks","☕",900,["Cappuccino","Капучино","Կապուչինո"],["Espresso with steamed milk foam.","Эспрессо с молочной пенкой.","Էսպրեսո կաթի փրփուրով։"]],
-["tea","hot-drinks","🍵",500,["Tea","Чай","Թեյ"],["Black or green tea, ask for flavours.","Чёрный или зелёный чай, уточняйте вкусы.","Սև կամ կանաչ թեյ, հարցրեք համերի մասին։"]],
+["oriental-coffee","hot-drinks","☕",400,["Oriental Coffee","Кофе по-восточному","Արևելյան սուրճ"],["Brewed in a cezve, strong and aromatic.","Сварен в джезве, крепкий и ароматный.","Եփված ջազվեում, թունդ և բուրավետ։"]],
+["americano","hot-drinks","☕",1000,["Americano","Американо","Ամերիկանո"],["Espresso with hot water.","Эспрессо с горячей водой.","Էսպրեսո տաք ջրով։"]],
+["espresso","hot-drinks","☕",900,["Espresso","Эспрессо","Էսպրեսո"],["Strong, classic espresso.","Крепкий классический эспрессо.","Դասական ուժեղ էսպրեսո։"]],
+["cappuccino","hot-drinks","☕",600,["Cappuccino","Капучино","Կապուչինո"],["Espresso with steamed milk foam.","Эспрессо с молочной пенкой.","Էսպրեսո կաթի փրփուրով։"]],
+["black-tea","hot-drinks","🍵",800,["Black Tea","Чёрный чай","Սև թեյ"],["Hot black tea.","Горячий чёрный чай.","Տաք սև թեյ։"]],
+["green-tea","hot-drinks","🍵",800,["Green Tea","Зелёный чай","Կանաչ թեյ"],["Hot green tea.","Горячий зелёный чай.","Տաք կանաչ թեյ։"]],
 ["cola","cold-drinks","🥤",500,["Cola","Кола","Կոլա"],["Chilled cola.","Охлаждённая кола.","Սառեցրած կոլա։"]],
 ["lemonade","cold-drinks","🍋",900,["Lemonade","Лимонад","Լիմոնադ"],["Fresh homemade-style lemonade.","Освежающий лимонад.","Թարմ լիմոնադ։"]],
 ["iced-latte","cold-drinks","🧊",1100,["Iced Latte","Айс латте","Սառը լատտե"],["Espresso with cold milk and ice.","Эспрессо с холодным молоком и льдом.","Էսպրեսո սառը կաթով և սառույցով։"]],
@@ -247,7 +255,8 @@ let lang=(new URLSearchParams(location.search).get("l")||(function(){try{return 
 const $=s=>document.querySelector(s), app=$("#app");
 const fmt=n=>n.toLocaleString("en-US").replace(/,/g," ")+"֏";
 const T=(a)=>a[LI[lang]];
-function pic(it){return `<div class="pic"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
+const FULL=new Set(["oriental-coffee","americano","espresso","cappuccino","black-tea","green-tea"]);
+function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
 function items(key){return D.filter(d=>d[1]===key).map(d=>({id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]}))}
 function render(){
   const u=UI[lang]; $("#q").placeholder=u.ph; document.documentElement.lang=lang; $("#pill").textContent=u.menu;
