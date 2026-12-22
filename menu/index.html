@@ -292,7 +292,7 @@ const $=s=>document.querySelector(s), app=$("#app");
 const fmt=n=>n.toLocaleString("en-US").replace(/,/g," ")+"֏";
 const T=(a)=>a[LI[lang]];
 const FULL=new Set([]);
-function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=5" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
+function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=6" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
 function items(key){return D.filter(d=>d[1]===key).map(d=>({id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]}))}
 function render(){
   const u=UI[lang]; $("#q").placeholder=u.ph; document.documentElement.lang=lang; $("#pill").textContent=u.menu;
