@@ -283,9 +283,12 @@ const D=[
 ["doritos-salsa","snacks","🌮",800,["Doritos Salsa Verde","Doritos Salsa Verde","Doritos Salsa Verde"],["","",""]],
 ["doritos-shots-mexicano","snacks","🌮",350,["Doritos Shots Mexicano","Doritos Shots Mexicano","Doritos Shots Mexicano"],["23 g","23 г","23 գ"]],
 ["doritos-shots-taco","snacks","🌮",350,["Doritos Shots Taco","Doritos Shots Taco","Doritos Shots Taco"],["23 g","23 г","23 գ"]],
-["hookah-classic","hookah","💨",5000,["Classic Hookah","Кальян классический","Դասական նարգիլե"],["Choose your flavour with the staff.","Вкус выбирайте вместе с персоналом.","Համը ընտրեք անձնակազմի հետ։"]],
-["hookah-fruit","hookah","🍎",6500,["Fruit Bowl Hookah","Кальян на фрукте","Նարգիլե մրգով"],["Served on a fruit bowl, ask for flavours.","Подаётся на фрукте, уточняйте вкусы.","Մատուցվում է մրգով, հարցրեք համերի մասին։"]],
-["hookah-mint","hookah","🌿",5500,["Mint Hookah","Мятный кальян","Անանուխով նարգիլե"],["Cool and fresh mint flavour.","Прохладный мятный вкус.","Զով անանուխի համ։"]]];
+["hookah-blackburn","hookah","💨",0,["Black Burn","Black Burn","Black Burn"],["","",""]],
+["hookah-musthave","hookah","💨",0,["Musthave","Musthave","Musthave"],["","",""]],
+["hookah-daily","hookah","💨",0,["Daily Hookah","Daily Hookah","Daily Hookah"],["","",""]],
+["hookah-alfakher","hookah","💨",0,["Al Fakher","Al Fakher","Al Fakher"],["","",""]],
+["hookah-pablo","hookah","💨",0,["Pablo","Pablo","Pablo"],["","",""]],
+["hookah-darkside","hookah","💨",0,["Darkside","Darkside","Darkside"],["","",""]];
 const LI={en:0,ru:1,hy:2};
 const BASE={hy:"/",ru:"/ru/",en:"/en/"}, SEC=["prices","events","faq","location"];
 let lang=(new URLSearchParams(location.search).get("l")||(function(){try{return localStorage.getItem("xmenu-lang")}catch(e){return null}})()||"hy"); if(!BASE[lang])lang="hy";
@@ -293,7 +296,7 @@ const $=s=>document.querySelector(s), app=$("#app");
 const fmt=n=>n.toLocaleString("en-US").replace(/,/g," ")+"֏";
 const T=(a)=>a[LI[lang]];
 const FULL=new Set([]);
-function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=8" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
+function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=9" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
 function items(key){return D.filter(d=>d[1]===key).map(d=>({id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]}))}
 function render(){
   const u=UI[lang]; $("#q").placeholder=u.ph; document.documentElement.lang=lang; $("#pill").textContent=u.menu;
@@ -310,13 +313,13 @@ function render(){
   } else {
     const key=sub?sub.id:cat.id, list=items(key), back=sub?cat.id:"";
     html=`<div class="crumbs2"><button data-go="${back}">← ${u.back}</button><span>${u.all} / ${sub?T(cat.n)+" / "+T(sub.n):T(cat.n)}</span></div><div class="mhead"><h1>${T((sub||cat).n)}</h1></div>
-    <div class="items">${list.map(i=>`<button class="card" data-item="${i.id}">${pic(i)}<div class="info"><h3>${T(i.n)}</h3><span class="price">${fmt(i.p)}</span></div></button>`).join("")}</div>`;
+    <div class="items">${list.map(i=>`<button class="card" data-item="${i.id}">${pic(i)}<div class="info"><h3>${T(i.n)}</h3>${i.p?`<span class="price">${fmt(i.p)}</span>`:""}</div></button>`).join("")}</div>`;
   }
   app.innerHTML=html; window.scrollTo({top:0});
 }
 function openItem(id){
   const d=D.find(x=>x[0]===id), i={id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]};
-  $("#sheet").innerHTML=`<button class="x" aria-label="Close" data-close>✕</button>${pic(i)}<div class="body"><h2>${T(i.n)}</h2><span class="price">${fmt(i.p)}</span><p>${T(i.d)}</p></div>`;
+  $("#sheet").innerHTML=`<button class="x" aria-label="Close" data-close>✕</button>${pic(i)}<div class="body"><h2>${T(i.n)}</h2>${i.p?`<span class="price">${fmt(i.p)}</span>`:""}<p>${T(i.d)}</p></div>`;
   $("#modal").classList.add("open"); $("#modal").setAttribute("aria-hidden","false"); document.body.style.overflow="hidden";
 }
 function closeItem(){$("#modal").classList.remove("open");$("#modal").setAttribute("aria-hidden","true");document.body.style.overflow=""}
@@ -336,7 +339,7 @@ function pathOf(key){for(const c of CATS){if(c.id===key)return T(c.n);for(const 
 function renderSearch(){
   const u=UI[lang], q=norm(Q), words=q.split(/\s+/).filter(Boolean);
   const hits=D.filter(d=>{const hay=norm(d[4].join(" ")+" "+d[5].join(" "));return words.every(w=>hay.includes(w))});
-  app.innerHTML=hits.length?`<div class="rcount">${hits.length} ${u.res}</div><div class="items">${hits.map(d=>{const i={id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]};return `<button class="card" data-item="${i.id}">${pic(i)}<div class="info"><div><h3>${T(i.n)}</h3><span class="cpath">${pathOf(d[1])}</span></div><span class="price">${fmt(i.p)}</span></div></button>`}).join("")}</div>`:`<div class="mhead"><h1 style="font-size:24px">${u.none}</h1></div>`;
+  app.innerHTML=hits.length?`<div class="rcount">${hits.length} ${u.res}</div><div class="items">${hits.map(d=>{const i={id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]};return `<button class="card" data-item="${i.id}">${pic(i)}<div class="info"><div><h3>${T(i.n)}</h3><span class="cpath">${pathOf(d[1])}</span></div>${i.p?`<span class="price">${fmt(i.p)}</span>`:""}</div></button>`}).join("")}</div>`:`<div class="mhead"><h1 style="font-size:24px">${u.none}</h1></div>`;
 }
 function applyQ(){const b=$(".sbox");b.classList.toggle("has",!!Q);if(Q.trim())renderSearch();else render()}
 $("#q").addEventListener("input",e=>{Q=e.target.value;applyQ()});
