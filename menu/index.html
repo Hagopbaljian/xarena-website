@@ -281,7 +281,8 @@ const D=[
 ["doritos-nacho","snacks","🌮",800,["Doritos Nacho Cheese","Doritos Nacho Cheese","Doritos Nacho Cheese"],["","",""]],
 ["doritos-orange","snacks","🌮",800,["Doritos Cheese","Doritos сыр","Doritos պանրով"],["","",""]],
 ["doritos-salsa","snacks","🌮",800,["Doritos Salsa Verde","Doritos Salsa Verde","Doritos Salsa Verde"],["","",""]],
-["doritos-mini","snacks","🌮",350,["Doritos Mini","Doritos мини","Doritos մինի"],["Small bag.","Маленькая пачка.","Փոքր տուփ։"]],
+["doritos-shots-mexicano","snacks","🌮",350,["Doritos Shots Mexicano","Doritos Shots Mexicano","Doritos Shots Mexicano"],["23 g","23 г","23 գ"]],
+["doritos-shots-taco","snacks","🌮",350,["Doritos Shots Taco","Doritos Shots Taco","Doritos Shots Taco"],["23 g","23 г","23 գ"]],
 ["hookah-classic","hookah","💨",5000,["Classic Hookah","Кальян классический","Դասական նարգիլե"],["Choose your flavour with the staff.","Вкус выбирайте вместе с персоналом.","Համը ընտրեք անձնակազմի հետ։"]],
 ["hookah-fruit","hookah","🍎",6500,["Fruit Bowl Hookah","Кальян на фрукте","Նարգիլե մրգով"],["Served on a fruit bowl, ask for flavours.","Подаётся на фрукте, уточняйте вкусы.","Մատուցվում է մրգով, հարցրեք համերի մասին։"]],
 ["hookah-mint","hookah","🌿",5500,["Mint Hookah","Мятный кальян","Անանուխով նարգիլե"],["Cool and fresh mint flavour.","Прохладный мятный вкус.","Զով անանուխի համ։"]]];
@@ -292,7 +293,7 @@ const $=s=>document.querySelector(s), app=$("#app");
 const fmt=n=>n.toLocaleString("en-US").replace(/,/g," ")+"֏";
 const T=(a)=>a[LI[lang]];
 const FULL=new Set([]);
-function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=6" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
+function pic(it){return `<div class="pic${FULL.has(it.id)?" full":""}"><span class="em">${it.e}</span><img class="real" src="/img/menu/${it.id}.webp?v=7" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"><span class="tag">${UI[lang].photo}</span></div>`}
 function items(key){return D.filter(d=>d[1]===key).map(d=>({id:d[0],e:d[2],p:d[3],n:d[4],d:d[5]}))}
 function render(){
   const u=UI[lang]; $("#q").placeholder=u.ph; document.documentElement.lang=lang; $("#pill").textContent=u.menu;
