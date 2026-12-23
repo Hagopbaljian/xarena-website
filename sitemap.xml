@@ -504,4 +504,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://xarena.am/en/blog/weekend-gaming-yerevan/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://xarena.am/blog/weekend-gaming-yerevan/"/>
   </url>
+  <url>
+    <loc>https://xarena.am/menu/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
 </urlset>
